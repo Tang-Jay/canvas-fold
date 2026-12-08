@@ -1,0 +1,9 @@
+{
+  "id": "canvas-line-style",
+  "name": "Canvas Fold",
+  "version": "1.2.0",
+  "minAppVersion": "1.15.1",
+  "description": "Set Canvas edges to solid or dashed lines and fold branches that start on the right side of a card.",
+  "author": "Vault tools",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,9 @@
+{
+  "name": "canvas-line-style",
+  "version": "1.2.0",
+  "private": true,
+  "scripts": {
+    "build": "node --check src/main.js && node -e \"require('node:fs').copyFileSync('src/main.js', 'main.js')\""
+  },
+  "license": "MIT"
+}

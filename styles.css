@@ -1,13 +1,13 @@
-.canvas-edges > g[data-canvas-line-style="solid"] > .canvas-display-path {
-  stroke-dasharray: none !important;
+.canvas-wrapper .canvas-edges > g[data-canvas-line-style="solid"] > .canvas-display-path {
+  stroke-dasharray: none;
 }
 
-.canvas-edges > g[data-canvas-line-style="dashed"] > .canvas-display-path {
-  stroke-dasharray: 8 5 !important;
+.canvas-wrapper .canvas-edges > g[data-canvas-line-style="dashed"] > .canvas-display-path {
+  stroke-dasharray: 8 5;
 }
 
-.canvas-wrapper .canvas-fold-hidden {
-  display: none !important;
+.canvas-wrapper .canvas .canvas-fold-hidden {
+  display: none;
 }
 
 .canvas-node > button.canvas-fold-handle {

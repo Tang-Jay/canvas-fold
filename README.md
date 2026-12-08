@@ -18,7 +18,7 @@ The plugin saves an edge’s style as `canvasLineStyle` and a card’s fold stat
 
 ## Build or install manually
 
-Run `npm run build` with Node.js and npm. The build checks the JavaScript syntax and copies the plain JavaScript source in `src/main.js` to the release entry point `main.js`. It requires no package downloads.
+Run `npm run build` with Node.js and npm. The build checks the JavaScript syntax and copies the plain JavaScript source in `canvas-fold.js` to the release entry point `main.js`. It requires no package downloads.
 
 For a manual installation, place `main.js`, `manifest.json`, and `styles.css` from the same release in `.obsidian/plugins/canvas-line-style/` in your vault. Enable **Canvas** under **Core plugins**, then enable **Canvas Fold** under **Community plugins**.
 

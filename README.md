@@ -1,27 +1,49 @@
 # Canvas Fold
 
-Style individual Canvas connections and fold the branches that leave a card’s right edge. Other connections can keep a shared descendant visible. The plugin works locally with the built-in Canvas core plugin in Obsidian 1.15.1 or later.
+Fold a branch of an Obsidian Canvas mind map with **−**. Click **+** to bring its cards and connections back into view.
 
-## Use it
+[English](README.md) · [简体中文](README.zh-CN.md)
 
-- **Style connections.** Select one or more edges, then choose **线型** in the floating toolbar. Choose **实线** for a solid line or **虚线** for a dashed line.
-- **Fold a branch.** On a card with outgoing connections on its right edge, click its circular minus button, or select the card and choose **折叠右侧分支** in the toolbar. Click the plus button or **展开右侧分支** to expand it.
-- **Follow a shared branch.** If two visible paths lead to the same card, folding one path leaves that card visible through the other. Folding hides cards and edges in the view and keeps their contents and positions in the Canvas file.
+| Expanded · click **−** to fold | Folded · click **+** to expand |
+| --- | --- |
+| ![A topic connects to two branches. The minus button sits on its right edge.](docs/images/branch-expanded.png) | ![Only the topic is visible. The plus button on its right edge brings both branches back.](docs/images/branch-folded.png) |
 
-The plugin saves an edge’s style as `canvasLineStyle` and a card’s fold state as `canvasBranchCollapsed` in the existing `.canvas` file. Disabling the plugin reveals folded branches. Re-enabling it applies the stored settings again.
+The screenshots show the same topic. Folding hides both branches. Expanding restores them in place, with the solid and dashed connections you see on the left.
 
-## 中文使用说明
+## Fold a branch
 
-- 选中一条或多条连线，在浮动工具栏中点击「线型」，选择「实线」或「虚线」。
-- 点击卡片右侧的减号可折叠从右边缘引出的分支，点击加号即可展开。选中该卡片后，也可以使用工具栏的折叠按钮。
-- 当另一条可见路径仍通向同一张卡片时，该卡片会继续显示。折叠状态和线型保存在原画布文件中。
+1. Open a Canvas and draw a connection from the **right edge** of a topic card to a child card.
+2. Click **−** beside the topic to fold its right-hand branches. Click **+** to expand them again.
+3. You can also select the topic and use **折叠右侧分支** (Fold right branches) or **展开右侧分支** (Expand right branches) in the floating toolbar.
 
-## Build or install manually
+If two paths reach the same card, folding one path keeps the card visible through the other.
 
-Run `npm run build` with Node.js and npm. The build checks the JavaScript syntax and copies the plain JavaScript source in `canvas-fold.js` to the release entry point `main.js`. It requires no package downloads.
+## Style a connection
 
-For a manual installation, place `main.js`, `manifest.json`, and `styles.css` from the same release in `.obsidian/plugins/canvas-line-style/` in your vault. Enable **Canvas** under **Core plugins**, then enable **Canvas Fold** under **Community plugins**.
+Select one or more connections. In the floating toolbar, open **线型** (Line style) and choose **实线** (Solid) or **虚线** (Dashed). In the example, the upper branch has a solid line and the lower branch has a dashed line.
+
+## Install
+
+Requires **Obsidian 1.15.1 or later** with **Canvas** enabled under **Settings → Core plugins**.
+
+- **Community plugins.** Open the [Canvas Fold listing](https://community.obsidian.md/plugins/canvas-line-style), choose **Add to Obsidian**, then install and enable the plugin.
+- **Manual installation.** Download `main.js`, `manifest.json` and `styles.css` from the same [GitHub release](https://github.com/Tang-Jay/canvas-fold/releases). Place them in `<vault>/.obsidian/plugins/canvas-line-style/`, restart Obsidian and enable **Canvas Fold** under **Settings → Community plugins**.
+
+## How the Canvas is saved
+
+Cards, text and positions stay in the original `.canvas` file. The plugin saves the fold state on the parent card as `canvasBranchCollapsed` and the line style on each styled connection as `canvasLineStyle`. Disabling the plugin reveals the folded branches. Enabling it again restores the saved view.
+
+## Build from source
+
+Run these commands in the repository with Node.js and npm installed.
+
+```sh
+npm ci --offline
+npm run build
+```
+
+The build checks the syntax of `canvas-fold.js` and copies it to `main.js`. It requires no external packages.
 
 ## License
 
-Canvas Fold is available under the [MIT License](LICENSE).
+[MIT License](LICENSE).
